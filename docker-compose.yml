@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  phantasm:
+    build: .
+    container_name: phantasm-mesh
+    restart: unless-stopped
+    ports:
+      - "8088:8088"   # HTTP Chameleon & Web SOC HUD
+      - "2222:2222"   # SSH Bastion Decoy
+      - "6379:6379"   # Redis NoSQL Decoy
+      - "9000:9000"   # TCP Tarpit Sinkhole
+    volumes:
+      - ./telemetry_logs:/app/telemetry_logs
+      - ./generated_sigma_rules:/app/generated_sigma_rules

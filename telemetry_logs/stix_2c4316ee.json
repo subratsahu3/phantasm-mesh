@@ -1,0 +1,79 @@
+{
+  "type": "bundle",
+  "id": "bundle--36a44b35-5b78-41a5-b1d4-1bcbbb114a1e",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--933b8de9-802d-4cfe-87d7-7b8e533997fc",
+      "created": "2026-11-14T19:02:25Z",
+      "modified": "2026-11-14T19:02:25Z",
+      "name": "Malicious Actor Probe: 127.0.0.1",
+      "description": "Observed adversary interacting with PHANTASM mesh node during session 2c4316ee-01fa-455b-b2f1-b9ce32dd80b3.",
+      "pattern": "[ipv4-addr:value = '127.0.0.1']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-14T19:02:25Z",
+      "confidence": 90
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6df34b97-bde1-4e47-901c-4f392a79e2e7",
+      "name": "System Owner/User Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1033"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d688110a-17e5-4078-afef-1d5eb0004db4",
+      "name": "System Information Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1082"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--dbef8597-890f-4205-bf3f-0d1c102cbc0b",
+      "name": "OS Credential Dumping: /etc/passwd and /etc/shadow",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1003.008"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2469c2ca-7bed-429d-b135-77ebbd9e7ce6",
+      "name": "Credentials In Files",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1552.001"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b604cca4-457b-4fda-b6a3-22ba5a5c8423",
+      "name": "Sudo and Sudo Caching",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1548.003"
+        }
+      ]
+    }
+  ]
+}
