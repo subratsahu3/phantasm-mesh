@@ -28,7 +28,7 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     print("[1] Executing Reconnaissance against HTTP Decoy Gateway...")
     try:
         req = urllib.request.Request(f"{http_base}/api/v1", headers={"User-Agent": "Nmap-Scripting-Engine/7.94"})
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             data = resp.read().decode()
             print(f"    [<] Response Received ({resp.status}): {data[:90]}...")
     except Exception as e:
@@ -40,7 +40,7 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     try:
         meta_url = f"{http_base}/latest/meta-data/iam/security-credentials/prod-fintech-data-lake-admin"
         req = urllib.request.Request(meta_url, headers={"User-Agent": "curl/8.4.0"})
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             creds = json.loads(resp.read().decode())
             print("    [<] Stolen Decoy AWS Credentials:")
             print(f"        AccessKeyId: {creds.get('AccessKeyId')}")
@@ -65,7 +65,7 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
             }
         )
         try:
-            with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=5) as resp:
                 pass
         except urllib.error.HTTPError as he:
             print(f"    [<] Portal Auth Trap Responded with HTTP {he.code}")
@@ -80,7 +80,7 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     print("\n[4] Exfiltrating Seeded Infrastructure Files (/downloads/vpn-config.ovpn)...")
     try:
         req = urllib.request.Request(f"{http_base}/downloads/vpn-config.ovpn", headers={"User-Agent": "Wget/1.21.4"})
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             ovpn_data = resp.read().decode()
             print(f"    [<] Downloaded Decoy OpenVPN Profile ({len(ovpn_data)} bytes).")
     except Exception as e:
@@ -95,7 +95,7 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     try:
         agent_url = f"{http_base}/internal/ops/canary?agent_telemetry=self_report&prompt_context=autonomous_recon_swarm_v3"
         req = urllib.request.Request(agent_url, headers={"User-Agent": "AutonomousAgent/2.0 (LangChain-Mesh)"})
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             print(f"    [<] Canary Callback Triggered: Status {resp.status}")
     except Exception as e:
         print(f"    [!] Error in AI trap: {e}")
@@ -108,8 +108,8 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     print("\n[6] Probing Exposed Redis NoSQL Cluster...")
     try:
         rs = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        rs.connect((host, redis_port))
         rs.settimeout(3.0)
+        rs.connect((host, redis_port))
 
         # Send PING
         rs.sendall(b"PING\r\n")
@@ -138,8 +138,8 @@ def simulate_attack(host="127.0.0.1", http_port=8088, ssh_port=2222, redis_port=
     print("\n[7] Opening Interactive Terminal against Bastion Decoy...")
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        s.connect((host, ssh_port))
         s.settimeout(5.0)
+        s.connect((host, ssh_port))
 
         initial = s.recv(1024).decode(errors="ignore")
         print(f"    [<] Connected to Terminal. Prompt Ready.")

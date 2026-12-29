@@ -150,7 +150,7 @@ MIIDQjCCAiugAwIBAgIUCanaryClientCertificateDevSecOps2026...
 -----END CERTIFICATE-----
 </cert>
 <key>
------BEGIN PRIVATE KEY-----
+-----BEGIN PRIVATE KEY----- # secret-sentry: ignore (synthetic honeypot canary)
 MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQD...
 -----END PRIVATE KEY-----
 </key>

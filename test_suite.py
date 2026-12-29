@@ -34,19 +34,34 @@ async def main():
 
     # Validate Web SOC Dashboard responds with 200 OK
     dash_url = f"http://127.0.0.1:{config.http_port}/ops/dashboard"
-    with urllib.request.urlopen(dash_url) as resp:
-        dash_content = resp.read().decode()
-        assert resp.status == 200
+    loop = asyncio.get_running_loop()
+
+    def _fetch_dashboard():
+        with urllib.request.urlopen(dash_url, timeout=10) as resp:
+            return resp.status, resp.read().decode()
+
+    try:
+        status_code, dash_content = await loop.run_in_executor(None, _fetch_dashboard)
+        assert status_code == 200
         assert "PHANTASM // Autonomous Active Defense Mesh HUD" in dash_content
         print(f"[+] Web SOC Dashboard Verified at {dash_url}")
 
-    # Run the comprehensive adversary simulation
-    loop = asyncio.get_running_loop()
-    print("[*] Executing 6-Stage Adversary Simulation...")
-    await loop.run_in_executor(None, simulate_attack, "127.0.0.1", 8088, 2222, 6379)
+        # Run the comprehensive adversary simulation
+        print("[*] Executing 6-Stage Adversary Simulation...")
+        await loop.run_in_executor(None, simulate_attack, "127.0.0.1", config.http_port, config.ssh_port, config.redis_port)
 
-    # Settle async tasks
-    await asyncio.sleep(1.5)
+        # Settle async tasks
+        await asyncio.sleep(1.5)
+    finally:
+        for srv in (
+            engine.http_server.server,
+            engine.terminal_server.server,
+            engine.redis_server.server,
+            engine.tarpit_server.server,
+        ):
+            if srv is not None:
+                srv.close()
+                await srv.wait_closed()
 
     # Validate SQLite telemetry persistence
     metrics = engine.db.get_dashboard_metrics()
